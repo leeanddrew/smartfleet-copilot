@@ -26,7 +26,8 @@ def model() -> str:
 
 
 def configured() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    return bool(key) and not key.endswith("...")  # the .env.example placeholder counts as not configured
 
 
 @lru_cache
