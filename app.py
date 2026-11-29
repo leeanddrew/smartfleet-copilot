@@ -194,7 +194,14 @@ else:
             if calls:
                 st.caption("Looked up: " + "; ".join(f"{n}({', '.join(f'{k}={v!r}' for k, v in a.items())})"
                                                     for n, a, _ in calls))
-    question = st.chat_input(f"e.g. How many cabs at JFK between 5 and 8 pm on {day:%a %-d %b}?")
+    examples = ["How many cabs at JFK between 5 and 8 pm?", "Where does GBM cut the most cabs?",
+                "Why is GBM different from the usual rule tomorrow?"]
+    cols = st.columns([1, 1, 1, 0.45])
+    clicked = next((q for c, q in zip(cols, examples) if c.button(q, key=f"ex_{q}", width="stretch")), None)
+    if cols[3].button("Clear chat", icon=":material/delete:", width="stretch"):
+        st.session_state.chats.pop(str(day), None)
+        st.rerun()
+    question = st.chat_input(f"Ask about {day:%a %-d %b}, e.g. how many cabs at Penn Station at 6 pm?") or clicked
     if question:
         try:
             with st.spinner("Looking it up..."):

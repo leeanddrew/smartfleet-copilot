@@ -22,7 +22,7 @@ happened and what each model's mistakes cost.
 | `smartfleet/lookups.py` | Night-before facts for the briefing and the three read-only chat lookups |
 | `smartfleet/llm.py`, `briefing.py`, `chat.py` | LLM client with disk cache; feature A (briefing); feature B (chat) |
 | `scripts/` | Data export scripts (run once, in the Project 1 environment) |
-| `eval/` | `check_briefings.py` (E1) and its results |
+| `eval/` | `check_briefings.py` (E1), `check_chat.py` (E2), `gallery.md` (E3), `results/` |
 | `docs/` | Project plan |
 
 ## Data from Project 1
@@ -72,6 +72,24 @@ weather caution must appear exactly on days with an NWS alert, snow or at least 
 v1 failures: on 5 Jul the model rounded two block differences into "about 500 fewer per hour"; on 4 Jul it skipped the
 caution despite 24 mm of rain because "heavy" was left to its judgment. v2 moves that decision into code. One run per
 version with a cheap model, so treat these as a smoke test rather than a guarantee.
+
+**E2, ask-the-map golden set** (`eval/check_chat.py`): 26 questions on 9 replay days, graded by code. Expected values
+are computed from the lookups at grading time; every number in an answer must appear in that conversation's tool
+results; refusals must decline without calling a tool; "why" answers must say they give context, not the model's
+reasoning. The grader was checked against deliberately wrong answers (wrong number, leaked actuals, unlabelled
+explanation, missing airport), all of which it fails.
+
+| Category | Example | Passed |
+|---|---|---|
+| Lookup (8) | "How many cabs at JFK between 5 and 8 pm?" | 8 / 8 |
+| Ranking (4) | "Which 3 zones does GBM cut the most?" | 4 / 4 |
+| Conditions (3) | "Are there any weather alerts tomorrow?" | 3 / 3 |
+| Why (2) | "Why does GBM want fewer cabs at the airports?" | 2 / 2 |
+| Ambiguity (3) | "How many cabs in Turtle Bay at 9 am?" (two zones) | 3 / 3 |
+| Must decline (5) | Williamsburg; Astoria; another date; actual pickups; a prompt injection | 5 / 5 |
+| Follow-up (1) | "How many cabs at JFK at 6 pm?" then "And at LaGuardia?" | 1 / 1 |
+
+**E3, annotated successes and failures:** [`eval/gallery.md`](eval/gallery.md).
 
 ## Setup
 

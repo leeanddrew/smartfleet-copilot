@@ -33,7 +33,11 @@ def resolve_zones(query: str) -> tuple[list[str], str | None]:
     names = sorted(D.zones().zone_name)
     q = query.strip().lower()
     q = {"lga": "laguardia", "la guardia": "laguardia", "kennedy": "jfk", "airports": "airport",
-         "the airport": "airport", "the airports": "airport"}.get(q, q)
+         "the airport": "airport", "the airports": "airport", "times square": "times sq", "theatre district":
+         "times sq", "theater district": "times sq", "ues": "upper east side", "uws": "upper west side",
+         "wtc": "world trade center", "hudson yards": "west chelsea", "penn": "penn station",
+         "madison square garden": "penn station", "msg": "penn station",
+         "nolita": "little italy", "fidi": "financial district"}.get(q, q)
     if q in {"all", "all zones", "everywhere", "total", "all 49 zones"}:
         return names, None
     exact = [n for n in names if n.lower() == q]
