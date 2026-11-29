@@ -108,6 +108,28 @@ def alerts_known(day: date) -> pd.DataFrame:
             .sort_values(["level", "begins"], ascending=[False, True]).reset_index(drop=True))
 
 
+@lru_cache
+def _history() -> pd.DataFrame:
+    h = pd.read_parquet(DATA / "history_hourly.parquet",
+                        columns=["zone_id", "ts_hour", "pickups", "is_holiday", "is_minor_holiday"])
+    return h[h.ts_hour >= pd.Timestamp("2025-08-01")].assign(day=lambda d: d.ts_hour.dt.normalize(),
+                                                              hour=lambda d: d.ts_hour.dt.hour)
+
+
+def calendar(day: date) -> dict:
+    """Holiday flags for `day` (a calendar fact, known in advance)."""
+    h = _history()
+    rows = h[h.day == pd.Timestamp(day)]
+    return {"is_holiday": bool(rows.is_holiday.max()), "is_minor_holiday": bool(rows.is_minor_holiday.max())}
+
+
+def last_week(day: date) -> pd.DataFrame:
+    """Actual pickups on the same weekday one week earlier: fully known by the night-before cutoff."""
+    h = _history()
+    d = h[h.day == pd.Timestamp(day - timedelta(days=7))][["zone_id", "hour", "pickups"]]
+    return d.assign(last_week_cabs=d.pickups / RIDES_PER_CAB_HOUR).drop(columns="pickups").reset_index(drop=True)
+
+
 # ---------------------------------------------------------------- backtest only (after the fact)
 def reveal_actuals(day: date) -> pd.DataFrame:
     """Actual pickups per zone-hour. Backtest view only; never shown in the plan or sent to the LLM."""

@@ -1,14 +1,17 @@
-"""SmartFleet Copilot: tomorrow's dispatch dashboard (MVP, no LLM yet).
+"""SmartFleet Copilot: tomorrow's dispatch dashboard with an AI briefing and ask-the-map chat.
 
     streamlit run app.py
 """
 from datetime import date
 
+import anthropic
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from smartfleet import chat, llm
 from smartfleet import data as D
+from smartfleet.briefing import write_briefing
 
 st.set_page_config(page_title="SmartFleet Copilot", page_icon="🚕", layout="wide")
 
@@ -31,6 +34,7 @@ def fmt_when(ts: pd.Timestamp) -> str:
 cached = st.cache_data(show_spinner=False)
 plan, weather, alerts_known = cached(D.plan), cached(D.weather), cached(D.alerts_known)
 reveal_actuals, reveal_cost = cached(D.reveal_actuals), cached(D.reveal_cost)
+briefing_for = cached(write_briefing)  # also cached on disk by smartfleet.llm
 
 # ---------------------------------------------------------------- controls
 first, last = D.date_range()
@@ -117,6 +121,22 @@ with right:
         box(f"**{r.alert}** ({r.areas})  \n{fmt_when(r.begins)} → {fmt_when(r.ends)} · issued {fmt_when(r.sent)}",
             icon=":material/warning:")
 
+    st.markdown("#### :material/edit_note: AI briefing")
+    if not llm.configured():
+        st.info("Add your Parley key to `.env` (see `.env.example`) to get a written briefing.")
+    else:
+        try:
+            with st.spinner("Writing tomorrow's briefing..."):
+                b = briefing_for(day)
+            with st.container(border=True):
+                st.markdown(b["text"])
+            st.caption(f"Written by {b['response']['model']} from the numbers on this page; it sees no actual "
+                       "pickups. Check before acting.")
+            with st.expander("Facts the briefing was given"):
+                st.code(b["facts"], language="json")
+        except anthropic.APIError as e:
+            st.error(f"Briefing unavailable: {e}")
+
     peak_h = int(by_hour.gbm_cabs.idxmax())
     g, n = by_hour.loc[hour, "gbm_cabs"], by_hour.loc[hour, "naive_cabs"]
     m1, m2 = st.columns(2)
@@ -161,6 +181,29 @@ zfig.update_layout(
                showgrid=False),
     yaxis=dict(title="cabs", rangemode="tozero", gridcolor="#ececec"), plot_bgcolor="#ffffff")
 st.plotly_chart(zfig, width="stretch")
+
+# ---------------------------------------------------------------- ask the map (LLM feature B)
+st.markdown("#### :material/chat: Ask the map")
+if not llm.configured():
+    st.info("Add your Parley key to `.env` to ask questions in plain English.")
+else:
+    convo = st.session_state.setdefault("chats", {}).setdefault(str(day), {"api": [], "shown": []})
+    for role, text, calls in convo["shown"]:
+        with st.chat_message(role):
+            st.markdown(text)
+            if calls:
+                st.caption("Looked up: " + "; ".join(f"{n}({', '.join(f'{k}={v!r}' for k, v in a.items())})"
+                                                    for n, a, _ in calls))
+    question = st.chat_input(f"e.g. How many cabs at JFK between 5 and 8 pm on {day:%a %-d %b}?")
+    if question:
+        try:
+            with st.spinner("Looking it up..."):
+                out = chat.ask(day, convo["api"], question)
+            convo["api"] = out["history"]
+            convo["shown"] += [("user", question, []), ("assistant", out["answer"], out["tool_calls"])]
+            st.rerun()
+        except anthropic.APIError as e:
+            st.error(f"Chat unavailable: {e}")
 
 # ---------------------------------------------------------------- backtest
 if revealed:

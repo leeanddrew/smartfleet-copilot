@@ -33,8 +33,11 @@ A stakeholder-facing Streamlit app that embeds the Project 1 model. No RAG or au
 - `ride_values.parquet` comes from test-year fares (the P1 method). Fine for the $ backtest, which matches P1.
 
 ## LLM
-- Access via **MIT Parley** API, **~$30 budget**. Endpoint format (Anthropic vs OpenAI style) and model names are not yet
-  confirmed; config lives in `.env` (see `.env.example`), which must never be committed.
+- Access via **MIT Parley** API, **~$30 budget**. Confirmed 29 Nov: Anthropic Messages API at
+  `https://parley.api.mit.edu` (official `anthropic` SDK via `ANTHROPIC_BASE_URL` / `ANTHROPIC_API_KEY` in `.env`, which
+  must never be committed). Parley lists current Claude models (`claude-haiku-5-5`, `claude-sonnet-5-5`,
+  `claude-opus-5-5`, ...); the app uses `LLM_MODEL`, default `claude-haiku-5-5`.
+- Principle: code computes every number and decision (incl. whether to add the weather caution); the LLM only words it.
 - Develop on a cheap model; cache LLM responses to disk (`data/llm_cache/`, git-ignored) so reruns cost nothing.
 
 ## Deliverables

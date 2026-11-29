@@ -19,8 +19,10 @@ happened and what each model's mistakes cost.
 | `data/p1/` | Project 1 artifacts exported by `scripts/export_from_p1.py` (committed, ~16 MB; see below) |
 | `app.py` | Streamlit dashboard |
 | `smartfleet/data.py` | Data access: night-before plan vs after-the-fact `reveal_*` functions |
+| `smartfleet/lookups.py` | Night-before facts for the briefing and the three read-only chat lookups |
+| `smartfleet/llm.py`, `briefing.py`, `chat.py` | LLM client with disk cache; feature A (briefing); feature B (chat) |
 | `scripts/` | Data export scripts (run once, in the Project 1 environment) |
-| `eval/` | Evaluation harness: in progress |
+| `eval/` | `check_briefings.py` (E1) and its results |
 | `docs/` | Project plan |
 
 ## Data from Project 1
@@ -49,6 +51,28 @@ python scripts/export_p1_raw.py  --p1 ../ai-edge-nyc-taxi-demand   # zone shapes
 The script stops unless it reproduces the P1 README figures: yearly error cost of \$99.3M (gradient boosting) and
 \$129.2M (four-week average), and day-ahead test MAE of 13.64.
 
+## LLM
+
+MIT Parley exposes the Anthropic Messages API, so the app uses the official `anthropic` SDK with
+`ANTHROPIC_BASE_URL=https://parley.api.mit.edu` (see `.env.example`). The default model is `claude-haiku-5-5`
+(`LLM_MODEL` in `.env`). Every request is cached on disk by a hash of its parameters (`data/llm_cache/`, git-ignored),
+so reruns and the demo cost nothing; token usage of real calls is logged to `data/llm_cache/usage.jsonl`.
+
+## Evaluation
+
+**E1, briefing accuracy** (`eval/check_briefings.py`): briefings for 30 fixed days (both 2026 storms, other alerts,
+holidays, the Marathon, ordinary days); every number in a briefing must appear in the facts it was given, and the
+weather caution must appear exactly on days with an NWS alert, snow or at least 10 mm of rain.
+
+| Version | Numbers grounded | Weather caution correct |
+|---|---|---|
+| v1 (`results/briefings_claude-haiku-5-5_v1.csv`) | 951 / 952 | 29 / 30 |
+| v2, caution decided by code (`results/briefings_claude-haiku-5-5.csv`) | 924 / 924 | 30 / 30 |
+
+v1 failures: on 5 Jul the model rounded two block differences into "about 500 fewer per hour"; on 4 Jul it skipped the
+caution despite 24 mm of rain because "heavy" was left to its judgment. v2 moves that decision into code. One run per
+version with a cheap model, so treat these as a smoke test rather than a guarantee.
+
 ## Setup
 
 Requires Python 3.12+.
@@ -56,7 +80,7 @@ Requires Python 3.12+.
 ```bash
 python3.13 -m venv .venv && source .venv/bin/activate   # or: uv venv --python 3.13 .venv
 pip install -r requirements.txt
-cp .env.example .env   # then add your LLM API key (MIT Parley); never commit .env
+cp .env.example .env   # then add your MIT Parley key; never commit .env
 streamlit run app.py   # opens http://localhost:8501; add ?day=2026-01-25 to open a given day
 ```
 
@@ -70,6 +94,12 @@ Pick a day in the test year (Sep 2025 – Aug 2026); the app shows it as the fle
   four-week same-hour average. Click a zone (or use the dropdown) for its hourly chart.
 - **Tomorrow panel:** the archived weather forecast, NWS alerts already issued and still in force at the cutoff, and
   cab totals for both models.
+- **AI briefing:** one LLM call per day turns the computed facts (totals, time-of-day blocks, biggest zone changes,
+  airports, weather, alerts) into a short dispatcher note. Code decides every number and whether a weather caution is
+  needed; the model only words it. The facts it was given are shown under the note.
+- **Ask the map:** plain-English questions answered through three read-only lookups (`zone_plan`, `rank_zones`,
+  `tomorrow_conditions`) for the chosen day only. It declines other boroughs, other dates and "what actually happened",
+  and shows which lookups it used.
 - **Reveal what actually happened:** a clearly labeled backtest that adds actual pickups and prices each model's
   errors with the P1 cost model. Summed over the year it reproduces \$97.3M (GBM) vs \$129.2M (naive).
 

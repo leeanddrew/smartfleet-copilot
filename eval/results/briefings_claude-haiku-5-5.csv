@@ -1,0 +1,157 @@
+day,label,numbers,ungrounded,ungrounded_values,weather_signal,caution,caution_ok,words,briefing
+2026-01-25,winter storm,37,0,,True,True,True,213,"- Sunday 25 January 2026, no holiday. Forecast: -9 to -1 C, 43 mm of precipitation, likely snow 5 am to midnight, snow depth up to 34 cm, wind up to 31 km/h. NWS Winter Storm Warning for JFK, LGA and Manhattan, from 3 am Sunday to 6 pm Monday 26 January.
+- Plan: GBM gives 34,222 cab-hours against 36,824 for the usual rule, a difference of -2,602 (-7%). GBM peak: 2,645 cabs at 12 am.
+- Timing: GBM adds 290 cabs an hour overnight (12 am to 6 am). Every other block has fewer: midday 334 fewer an hour, evening rush 302 fewer, late evening 212 fewer, morning rush 72 fewer.
+- Where it adds most: East Village (335 more cab-hours, up to 159 more cabs at 12 am) and West Village (111 more).
+- Where it cuts most: JFK (743 fewer cab-hours, up to 76 fewer cabs at 11 pm), LaGuardia (512 fewer, up to 55 fewer at 11 pm), Penn Station/Madison Sq West (309 fewer) and Midtown Center (301 fewer).
+- Caution: The NWS alert and 43 mm of precipitation make this a storm day. The GBM forecast does not use weather, and on past storm days far fewer rides came than it forecast, so be ready to cut further."
+2026-01-26,storm recovery,26,0,,True,True,True,147,"- Monday 26 January 2026, no holiday. Midtown: -10 to -2 C, snow likely 12 am to 9 am, snow depth up to 43 cm. Winter Storm Warning for JFK, LGA and Manhattan until Mon 26 Jan 6 pm.
+- Plan: GBM forecasts 28,551 cab-hours against 36,310 under the usual rule, 21% fewer.
+- Largest cuts by time: midday (10 am to 4 pm) down 651 cabs per hour on average; evening rush (4 pm to 8 pm) down 450.
+- Zones: GBM adds cabs nowhere. Biggest cuts: JFK Airport (812 fewer cab-hours), LaGuardia Airport (415), West Chelsea/Hudson Yards (343), East Chelsea (282).
+- Airports: JFK's largest hourly cut is 71 cabs at 11 pm; LaGuardia's is 57 cabs at 12 am.
+- Caution: the GBM forecast does not use weather. On past storm days far fewer rides came than forecast, so be ready to cut further."
+2026-02-22,blizzard (day 1),32,0,,True,True,True,152,"- **Sunday 22 February 2026, no holiday.** Midtown: -1 to 3 C, 14 mm precipitation, snow likely 2 pm to midnight. Blizzard Warning (JFK, LGA, Manhattan) 1 pm Sun to 6 pm Mon; Coastal Flood Warning (JFK, Manhattan) 10 pm Sun to 2 am Mon.
+- **Plan:** GBM gives 34,904 cab-hours vs 34,997 for the usual rule, 93 fewer (0%). Peak: 2,579 cabs at 12 am.
+- **Timing:** GBM adds 61 cabs/hour overnight (12 am to 6 am) and 64/hour morning rush (6 am to 10 am). It cuts 122/hour in the evening rush (4 pm to 8 pm).
+- **Zones:** Most added at JFK Airport (+137 cab-hours), Midtown East (+67), Central Park (+52). Most cut at West Chelsea/Hudson Yards (-112), Kips Bay (-85), Yorkville West (-50). LaGuardia +23.
+- **Caution:** GBM does not use weather, and on past storm days far fewer rides came than forecast. Be ready to cut further."
+2026-02-23,blizzard (day 2),26,0,,True,True,True,144,"- Monday 23 February 2026, no holiday. Midtown: -3 to 1 °C, 26 mm precipitation, likely snow 12 am to 4 pm. Blizzard Warning for JFK, LGA and Manhattan until Mon 23 Feb 6 pm.
+- GBM plan: 29,149 cab-hours against 33,425 under the usual rule, 13% fewer.
+- Cuts concentrate midday (333 fewer cabs per hour on average) and evening rush (302 fewer).
+- Largest cuts: LaGuardia Airport (238 fewer cab-hours, 27 fewer at 3 pm), Upper East Side North (226, 44 fewer at 3 pm), West Chelsea/Hudson Yards (214, 34 fewer at 5 pm). JFK Airport: 156 fewer. Garment District is the only zone with more, by 1 cab-hour.
+- Caution: GBM does not use weather, and on past storm days far fewer rides came than it forecast (NWS alert in force, snow likely, 26 mm precipitation). Be ready to cut further."
+2025-12-26,winter storm,25,0,,True,True,True,146,"- Friday 26 December 2025, no holiday listed. Midtown forecast: -4 to 0 °C, 12 mm precipitation, likely snow 3 pm to midnight. Winter Storm Warning for JFK, LGA and Manhattan, 4 pm Fri to 1 pm Sat.
+- Plan: GBM 26,110 cab-hours against 55,892 under the usual rule, a difference of -53% (-29,782 cab-hours).
+- Cuts are biggest 4 pm to 8 pm (-2,098 cabs per hour on average), then 8 pm to midnight (-1,991). Overnight is smallest at -614.
+- GBM adds in no zone. Largest cuts: Upper East Side South -1,723, Upper East Side North -1,637, East Village -1,139, Union Sq -1,054 cab-hours. Airports: LaGuardia -679, JFK -524 cab-hours.
+- Caution: NWS alert in force, snow likely, 12 mm precipitation. GBM does not use weather, and on past storm days far fewer rides came than it forecast, so be ready to cut further."
+2026-02-07,extreme cold,28,0,,True,True,True,153,"- Saturday 7 February 2026, no holiday. Midtown: -16 to -4 C, likely snow 12 am to 6 am. NWS: Extreme Cold Warning (JFK, LGA, Manhattan) from 10 am Sat to 1 pm Sun; Wind Advisory from 9 am Sat to 12 am Sun.
+- GBM plan: 49,683 cab-hours vs 49,818 under the usual rule, 135 fewer, 0% difference. Peak 3,381 cabs at 6 pm.
+- Timing: overnight 104 more cabs per hour; midday 126 fewer; evening rush 43 fewer; late evening 42 more; morning rush unchanged.
+- Where: most added in East Village (138 more cab-hours), Lower East Side (73) and Upper East Side North (64). Most cut at JFK (191 fewer), Lincoln Square East (165), Penn Station/Madison Sq West (136) and Times Sq/Theatre District (110). LaGuardia 28 fewer.
+- Caution: GBM does not use weather. On past storm days far fewer rides came than forecast, so be ready to cut further."
+2025-11-05,high wind watch,32,0,,True,True,True,195,"- **Wednesday 5 November 2025, no holiday.** Midtown forecast: 10 to 19 °C, 2 mm precipitation, no snow, winds up to 34 km/h. NWS High Wind Watch for JFK, LGA and Manhattan, Wed 5 Nov 9 pm to Thu 6 Nov 8 am.
+- **Plan:** GBM recommends 52,929 cab-hours against 53,816 under the usual rule, 887 fewer cab-hours (2% fewer). Peak is 4,096 cabs at 6 pm, versus 4,176 under the usual rule.
+- **Timing:** The cut is concentrated in late evening (8 pm to midnight), 137 fewer cabs per hour on average, and morning rush (6 am to 10 am), 72 fewer per hour. Midday runs 17 more per hour.
+- **Where:** GBM adds most in Upper East Side North (88 more cab-hours) and Upper East Side South (48 more). It cuts most at JFK Airport (248 fewer cab-hours, largest at 10 pm, 41 fewer cabs), Midtown Center (134 fewer), and LaGuardia Airport (106 fewer, largest at 10 pm, 24 fewer cabs).
+- **Caution:** An NWS alert is in force. The GBM forecast does not use weather, and on past storm days far fewer rides came than it forecast. Be ready to cut further."
+2025-10-12,coastal flood watch,23,0,,True,True,True,146,"- **Sunday 12 October, no holiday.** Midtown: 14 to 17 C, 13 mm precipitation, wind up to 32 km/h, no snow. In force: Coastal Flood Warning for JFK and Manhattan (Sun 12 pm to Mon 6 pm), Coastal Flood Warning for LGA (Sun 2 pm to Mon 8 pm), Wind Advisory for JFK, LGA and Manhattan (Sun 12 pm to Mon 6 pm).
+- **Plan:** GBM 44,528 cab-hours against 47,525 under the usual rule, 2,997 fewer (6% lower).
+- **Timing:** the biggest gap is the evening rush, 4 pm to 8 pm, with 259 fewer cabs per hour.
+- **Where:** Midtown Center adds 167 cab-hours. JFK is 295 fewer, Penn Station/Madison Sq West 216 fewer, LaGuardia 179 fewer, East Village 153 fewer.
+- **Caution:** GBM does not use weather, and on past storm days far fewer rides came than it forecast. Be ready to cut further."
+2026-07-03,extreme heat,31,0,,False,False,True,152,"- **Day:** Friday 3 July 2026, a public holiday. Midtown forecast: 28 to 39 °C (feels like 30 to 39 °C), 3 mm total precipitation, wind up to 42 km/h, no snow. No NWS alerts in force.
+- **Plan:** GBM recommends 29,932 cab-hours against 49,435 under the usual rule, 19,503 fewer cab-hours (39% fewer).
+- **Timing:** The biggest cut is the evening rush (4 pm to 8 pm): 1,990 cabs/hour against 3,314, or 1,324 fewer per hour. Late evening is next at 1,192 fewer per hour, then midday at 885 fewer. GBM peaks at 2,138 cabs at 5 pm, against 3,572 at 6 pm under the usual rule.
+- **Zones:** No zone gains cabs under GBM. The largest cuts are Upper East Side South (1,391 fewer cab-hours) and Upper East Side North (1,225 fewer).
+- **Airports:** LaGuardia is cut by 508 cab-hours (764 against 1,272) and JFK by 351 (1,564 against 1,915)."
+2026-07-05,flood watch,39,0,,False,False,True,173,"- **Sunday 5 July 2026, no holiday.** Midtown forecast: 24–30 °C, 3 mm precipitation total, no snow, wind up to 17 km/h. No NWS alerts in force.
+- **Plan:** GBM forecasts 28,708 cab-hours against the usual rule's 40,700, which is 11,992 fewer (29% fewer).
+- **Timing:** The largest cut is overnight (12 am to 6 am): 705 cabs per hour against 1,387, or 682 fewer. The morning rush (6 am to 10 am) differs least, at 200 fewer per hour.
+- **Zones cut most:** East Village (879 fewer cab-hours, largest 133 fewer at 1 am), Upper East Side South (660 fewer), Upper East Side North (560 fewer), West Village (528 fewer, largest 90 fewer at 12 am).
+- **Zones added and airports:** JFK Airport adds 109 cab-hours (largest +20 at 1 pm). Penn Station/Madison Sq West adds 38 (largest +30 at 5 pm). LaGuardia is 19 fewer (largest 18 fewer at 6 pm).
+- **Peak:** GBM peaks at 1,910 cabs at 5 pm, against 2,517 cabs at 12 am under the usual rule."
+2026-08-20,flood watch; P1 worst unexplained day,25,0,,True,True,True,135,"- Thursday 20 August 2026, a weekday with no holiday. Midtown forecast: 20 to 31°C, 36 mm precipitation, no snow, wind up to 29 km/h. No NWS alerts in force.
+- Overall: GBM plans 40,809 cab-hours against 45,495 under the usual rule, a difference of -4,686 cab-hours (-10%).
+- Cuts are concentrated late: 8 pm to midnight is -358 cabs per hour, and 4 to 8 pm is -274. Overnight is smallest at -87.
+- GBM adds in no zone. Largest cuts: Midtown Center -290 cab-hours (-54 at 10 pm), Midtown East -225, Lincoln Square East -217, Upper East Side North -210. Airports: JFK -35, LaGuardia -46.
+- Caution: 36 mm of precipitation. GBM does not use weather, and on past storm days far fewer rides came than it forecast. Be ready to cut further."
+2025-09-01,Labor Day,39,0,,False,False,True,172,"- Monday 1 September 2025 is a public holiday. Midtown forecast: 19 to 26°C, no precipitation, wind up to 15 km/h, no snow. No NWS alerts are in force.
+- GBM plans 29,858 cab-hours against 35,204 for the usual rule: 5,346 fewer, or 15%. GBM peaks at 2,146 cabs at 6 pm; the usual rule peaks at 2,543 cabs at 5 pm.
+- The gap is concentrated in the morning rush (6 to 10 am), averaging 709 fewer cabs per hour. Evening rush (4 to 8 pm) is 333 fewer per hour, midday 288 fewer, late evening 132 fewer. Overnight (12 to 6 am) is 179 more per hour.
+- Adds: LaGuardia Airport +381 cab-hours (up to +109 cabs at 10 pm), JFK Airport +333 (up to +77 at 9 pm), Penn Station/Madison Sq West +217.
+- Cuts: Midtown Center 777 fewer cab-hours (up to 88 fewer at 8 pm), Upper East Side South 691 fewer, Upper East Side North 636 fewer (74 fewer at 8 am), Lenox Hill East 480 fewer."
+2025-11-27,Thanksgiving,25,0,,False,False,True,128,"- Thursday 27 November 2025 is a public holiday. Midtown forecast: 3 to 9 C, no precipitation, wind up to 26 km/h, no snow. No NWS alerts are in force.
+- GBM plans 29,862 cab-hours against 58,124 under the usual rule: 28,262 fewer, or 49% fewer. Peak is 2,059 cabs at 3 pm (usual rule: 4,332 at 6 pm).
+- Cuts are concentrated in late evening (8 pm to midnight, 2,204 fewer cabs per hour on average) and evening rush (4 pm to 8 pm, 2,010 fewer). Overnight adds 136 per hour.
+- No zone sees GBM add cabs. Largest cuts: Upper East Side South (2,091 fewer cab-hours), Midtown Center (1,871), Upper East Side North (1,658), Midtown East (1,347).
+- Airports: JFK 837 fewer cab-hours; LaGuardia 933 fewer."
+2025-12-25,Christmas,25,0,,False,False,True,141,"- **Thursday 25 December 2025 is a public holiday.** Midtown forecast: 0 to 8 °C, feels like -6 °C at minimum, no precipitation, no likely snow, wind up to 32 km/h. No NWS alerts are in force.
+- **Plan:** GBM forecasts 22,872 cab-hours against 54,794 under the usual rule, a difference of -31,922 cab-hours (-58%). GBM peak is 1,691 cabs at 4 pm; usual-rule peak is 3,932 cabs at 6 pm.
+- **Timing:** The biggest cuts fall in late evening (8 pm to midnight, -2,376 cabs/hour average) and evening rush (4 pm to 8 pm, -2,064 cabs/hour). Overnight is the smallest cut (-264 cabs/hour).
+- **Zones:** GBM adds in no zone. The largest cuts are Upper East Side South (-2,097 cab-hours), Upper East Side North (-1,883) and Midtown East (-1,269).
+- **Airports:** JFK is -842 cab-hours and LaGuardia is -844 cab-hours."
+2026-01-01,New Year,30,0,,True,True,True,152,"- Thursday 1 January 2026 is a public holiday. Midtown forecast: -5 to 1 C, 1 mm precipitation, wind up to 28 km/h, snow likely 6 am to 8 am. No NWS alerts are in force.
+- GBM plan: 34,637 cab-hours against 52,469 under the usual rule, 17,832 fewer (34%).
+- Biggest cuts are late evening, 8 pm to midnight (2,060 fewer cabs/hour on average), and evening rush, 4 pm to 8 pm (1,599 fewer). Overnight, 12 am to 6 am, adds 1,076 cabs/hour.
+- JFK Airport adds 144 cab-hours (largest +26 at 4 am); East Harlem North adds 19. Largest cuts: Upper East Side South -1,802, Upper East Side North -1,638, Midtown East -1,035. LaGuardia Airport -451.
+- Caution: snow is likely 6 am to 8 am, and the GBM forecast does not use weather. On past storm days far fewer rides came than forecast, so be ready to cut further."
+2026-05-25,Memorial Day,31,0,,False,False,True,169,"- Monday 25 May 2026 is a public holiday. Midtown forecast: 14 to 24 °C, no precipitation, no snow, wind up to 15 km/h. No NWS alerts are in force.
+- Plan: GBM recommends 30,251 cab-hours against 41,422 under the usual rule, 11,171 fewer (27% fewer). GBM peaks at 2,141 cabs at 2 pm; the usual rule peaks at 3,092 at 5 pm.
+- Most of the reduction falls in the morning rush (6 am to 10 am, 969 fewer cabs per hour on average) and the evening rush (4 pm to 8 pm, 804 fewer). Overnight (12 am to 6 am) gets 218 more cabs per hour on average.
+- GBM adds most in Penn Station/Madison Sq West (206 more cab-hours), JFK Airport (192 more), Lower East Side (112 more) and East Village (58 more).
+- GBM cuts most in Upper East Side South (1,408 fewer cab-hours), Upper East Side North (1,337 fewer), Midtown Center (979 fewer) and Lenox Hill East (605 fewer). LaGuardia Airport has 179 fewer."
+2026-07-04,Independence Day,26,0,,True,True,True,145,"- Saturday 4 July 2026, public holiday. Midtown forecast: 23 to 38 °C, 24 mm total precipitation, no snow, wind up to 28 km/h. No NWS alerts in force.
+- Plan: GBM 25,884 cab-hours against the usual rule's 48,479, a difference of -22,595 (-47%).
+- The cut is concentrated in the evening rush (4 pm to 8 pm): 1,569 cabs per hour against 3,037 (-1,468 per hour). GBM peaks at 1,611 cabs at 5 pm; the usual rule peaks at 3,162 at 7 pm.
+- No zone gets more cabs. Largest cuts: East Village -1,436 cab-hours, Upper East Side South -1,194, Upper East Side North -1,074, West Village -1,012. Airports: JFK -428, LaGuardia -268.
+- Caution: 24 mm of precipitation is forecast. GBM does not use weather, and on past storm days far fewer rides came than it forecast, so be ready to cut further."
+2025-11-02,NYC Marathon,24,0,,False,False,True,123,"- Sunday 2 November 2025, no holiday. Midtown forecast: 8 to 16 C, no precipitation, no snow, wind up to 15 km/h. No NWS alerts in force.
+- GBM plans 46,602 cab-hours against 46,000 under the usual rule: 602 more, 1%. Peak is 2,990 cabs at 5 pm.
+- The difference is concentrated at midday, 10 am to 4 pm: 95 more cabs per hour on average. Evening rush is 19 more per hour; overnight is 14 fewer.
+- Adds most: Upper East Side North (183 more cab-hours), Midtown Center (176), Upper East Side South (154).
+- Cuts most: JFK Airport (223 fewer), Lower East Side (194 fewer), Greenwich Village South (168 fewer), West Village (143 fewer).
+- LaGuardia Airport: 33 fewer cab-hours."
+2025-09-23,UN General Assembly,29,0,,False,False,True,115,"- **Tuesday 23 September 2025, no holiday.** Midtown forecast: 19–29°C, 2 mm precipitation, no snow, wind up to 20 km/h. No NWS alerts in force.
+- **Plan:** GBM recommends 48,756 cab-hours against 46,076 under the usual rule, a difference of +2,680 (6%).
+- **Timing:** The gap is concentrated 8 pm to midnight (+335 cabs per hour on average). Evening rush is +115 per hour, morning rush +105, midday +82. Overnight is -5.
+- **Adds most:** Upper East Side North +386, Upper East Side South +336, Lincoln Square East +333 (+74 at 10 pm).
+- **Cuts most:** Midtown Center -398 (-87 at 6 pm), JFK Airport -99 (-14 at 7 pm), Midtown East -40. LaGuardia -11."
+2026-06-14,Puerto Rican Day Parade,40,0,,False,False,True,172,"- Sunday 14 June 2026, no holiday. Midtown forecast: 23 to 32°C, 1 mm precipitation total, no likely snow, wind up to 33 km/h. No NWS alerts in force.
+- Plan: GBM gives 41,218 cab-hours against 40,821 under the usual rule, a difference of 397 cab-hours (1%). GBM peaks at 2,588 cabs at 12 am; the usual rule peaks at 2,601 cabs at 2 pm.
+- The difference sits overnight (12 am to 6 am): GBM averages 1,343 cabs/hour against 1,237, or +106/hour. Midday (10 am to 4 pm) is -24/hour and late evening (8 pm to midnight) is -32/hour. Morning and evening rushes are nearly flat (+6 and +3/hour).
+- GBM adds most in East Village (+177 cab-hours, peak +68 at 1 am), Midtown Center (+107), Clinton East (+83) and West Chelsea/Hudson Yards (+80).
+- GBM cuts most in Penn Station/Madison Sq West (-97, peak -25 at 10 pm), Upper East Side North (-97), Upper East Side South (-84) and Upper West Side South (-70). Airports: JFK +12 cab-hours; LaGuardia -20."
+2025-12-31,New Year's Eve,25,0,,False,False,True,124,"- Wednesday 31 December 2025, no holiday. Midtown forecast is -2 to 0 °C, no precipitation or likely snow, wind up to 23 km/h. No NWS alerts in force.
+- GBM plans 33,775 cab-hours against 51,744 under the usual rule: 17,969 fewer, 35% below. Peak is 2,335 cabs at 4 pm versus 3,729 at 6 pm.
+- Biggest cuts are in the evening rush (-1,268 cabs/hour), late evening (-1,207) and morning rush (-935). Overnight is nearly flat (-34).
+- Largest zone cuts: Upper East Side South -1,662 cab-hours, Upper East Side North -1,399, Midtown Center -938, Times Sq/Theatre District -935.
+- Airports: JFK is up 4 cab-hours, essentially flat. LaGuardia is down 448, with the largest hourly cut of -63 cabs at 10 am."
+2025-10-15,ordinary Wed,38,0,,False,False,True,162,"- **Day:** Wednesday 15 October 2025, no holiday. Midtown forecast is 14–22°C, no precipitation, wind up to 27 km/h. No NWS alerts are in force.
+- **Plan:** The GBM forecast gives 51,782 cab-hours against 51,936 for the usual rule, a difference of -154 cab-hours (0%). GBM peaks at 4,004 cabs at 6 pm, against 3,849 under the usual rule.
+- **Timing:** The gap sits in the evening rush (4 pm to 8 pm), where GBM adds 83 cabs per hour. Cuts are in the morning rush (6 am to 10 am, -32 per hour) and late evening (8 pm to midnight, -70 per hour).
+- **Where, adds:** JFK Airport +167 cab-hours (largest +30 at 7 pm), LaGuardia +151 (largest +34 at 6 pm), and Midtown North +80 (largest +17 at 5 pm).
+- **Where, cuts:** West Chelsea/Hudson Yards -137 cab-hours (largest -19 at 7 pm), East Chelsea -65 (largest -13 at 1 pm), and TriBeCa/Civic Center -54 (largest -8 at 9 pm)."
+2025-11-18,ordinary Tue,28,0,,False,False,True,126,"- Tuesday 18 November 2025: weekday, no holiday. Midtown forecast 3–8°C, no precipitation or snow, wind up to 20 km/h. No NWS alerts.
+- GBM plans 49,805 cab-hours against 49,204 under the usual rule, 601 more (1%). GBM peak: 3,846 cabs at 6 pm, versus 3,788.
+- The difference is concentrated in evening rush (+62 cabs per hour on average), midday (+53) and morning rush (+49). Overnight (-20) and late evening (-10) run lower.
+- Most added: Midtown Center (+134 cab-hours), Upper East Side North (+121), Midtown South (+105), Penn Station/Madison Sq West (+83).
+- Most cut: West Chelsea/Hudson Yards (81 fewer cab-hours), JFK Airport (65 fewer), LaGuardia Airport (55 fewer), Clinton West (30 fewer). Airport cuts peak at 10 pm: JFK -23, LaGuardia -24 cabs."
+2026-03-12,ordinary Thu,32,0,,False,False,True,130,"- Thursday 12 March 2026: weekday, no holiday. Midtown forecast 3 to 16 C, 7 mm precipitation, wind up to 36 km/h, no likely snow, no NWS alerts.
+- GBM plan: 51,277 cab-hours versus 49,896 under the usual rule, a difference of 1,381 (3%).
+- The gap sits midday (10 am to 4 pm, +132 cabs/hour) and late evening (8 pm to midnight, +62/hour). Evening rush (4 pm to 8 pm) is flat at -3/hour.
+- Adds most: Times Sq/Theatre District +147 cab-hours, Midtown East +104, LaGuardia Airport +103 (+21 cabs at 4 pm), Clinton East +95.
+- Cuts most: Upper East Side North -63, JFK Airport -57, Midtown Center -41 (-49 cabs at 8 pm).
+- Peak: GBM 3,985 cabs at 6 pm, against 4,076 under the usual rule."
+2026-03-28,ordinary Sat,39,0,,False,False,True,179,"- **Day:** Saturday 28 March 2026, no holiday. Midtown forecast is 0 to 7 C, feels like -6 C at minimum, no precipitation or snow, wind up to 24 km/h. No NWS alerts in force.
+- **Overall:** GBM plans 47,497 cab-hours against 48,103 for the usual rule, 606 fewer (1% fewer). GBM peaks at 3,187 cabs at 11 pm versus 3,394 under the usual rule.
+- **Timing:** Most of the reduction is late evening (8 pm to midnight, 162 fewer cabs per hour) and evening rush (4 pm to 8 pm, 72 fewer per hour). Midday adds 61 cabs per hour. Overnight is 11 fewer per hour, and morning rush is 8 more.
+- **Where, adds:** JFK Airport +204 cab-hours (largest +25 cabs at 6 pm), Midtown Center +121 (+12 at 5 pm), Times Sq/Theatre District +113 (+10 at 9 am).
+- **Where, cuts:** Upper East Side South 281 fewer cab-hours (largest -28 at 7 pm), Upper East Side North 237 fewer (-36 at 6 pm), Yorkville West 97 fewer, West Village 93 fewer. LaGuardia is 15 fewer cab-hours."
+2026-04-19,ordinary Sun,36,0,,True,True,True,188,"- Sunday 19 April 2026, no holiday. Midtown forecast: 7 to 12 °C, 3 mm precipitation, no likely snow, winds up to 32 km/h. NWS Coastal Flood Advisory for LGA, Sat 18 Apr 11 pm to Sun 19 Apr 2 am.
+- Plan: GBM gives 41,443 cab-hours against 39,355 under the usual rule, a difference of 2,088 cab-hours (5%).
+- Concentrated in the evening rush, 4 pm to 8 pm (+210 cabs per hour on average). Midday, 10 am to 4 pm, is +105. Morning rush is +85. Overnight is +30 and late evening +23.
+- Adds most: LaGuardia Airport +176 cab-hours (largest +27 cabs at 12 pm), Upper East Side South +162, Upper East Side North +153, Upper West Side North +94.
+- Cuts most: Penn Station/Madison Sq West, 74 fewer cab-hours (largest 28 fewer at 8 pm). Lower East Side and Little Italy/NoLiTa, 16 fewer each. JFK Airport, 9 fewer (largest 27 fewer at 11 pm).
+- Caution: the NWS alert is in force, and GBM does not use weather. On past storm days far fewer rides came than forecast, so be ready to cut further."
+2026-05-14,ordinary Thu,36,0,,False,False,True,138,"- Thursday 14 May 2026: ordinary weekday, no holiday. Midtown forecast 13 to 20°C, 3 mm precipitation, no snow, wind up to 24 km/h. No NWS alerts in force.
+- GBM plan: 54,698 cab-hours against 51,199 under the usual rule, a difference of 3,499 cab-hours (7%). Peak 4,161 cabs at 6 pm.
+- The gap is concentrated in the evening: 4 pm to 8 pm adds 235 cabs per hour on average, and 8 pm to midnight adds 203. Overnight adds only 60.
+- Largest additions: Upper East Side South +236 cab-hours (+31 cabs at 6 pm), West Chelsea/Hudson Yards +148 (+25 at 7 pm), Midtown Center +144 (+27 at 7 pm), East Village +137 (+18 at 8 pm). No zone is cut.
+- Airports: LaGuardia +126 cab-hours (+23 at 1 pm), JFK +97 (+32 at 5 pm)."
+2026-06-05,ordinary Fri,35,0,,False,False,True,137,"- Friday 5 June 2026, no holiday. Midtown: 21 to 32 °C, no precipitation or snow, wind up to 18 km/h. No NWS alerts.
+- GBM plan: 50,783 cab-hours against 48,872 under the usual rule, 1,911 more (4%). Peak 3,704 cabs at 6 pm (usual rule 3,485).
+- Extra demand sits in the late evening (8 pm to midnight, +147 cabs/hour average) and evening rush (4 to 8 pm, +127). Morning rush runs 16 fewer per hour.
+- Adds most: East Village +126 cab-hours (+24 at 12 am), LaGuardia Airport +101 (+14 at 5 pm), Times Sq/Theatre District +97, East Chelsea +97. JFK Airport +52 (+15 at 11 pm).
+- Cuts most: Morningside Heights 73 fewer cab-hours (10 fewer at 7 pm), East Harlem South 17 fewer, Upper East Side South 16 fewer, Manhattan Valley 14 fewer."
+2026-08-11,ordinary Tue,31,0,,False,False,True,152,"- Tuesday 11 August 2026, no holiday, no NWS alerts in force. Midtown forecast: 24–32°C, no precipitation, wind up to 16 km/h, no likely snow.
+- Overall: the GBM plan is 39,674 cab-hours against 43,027 under the usual rule, 8% fewer (3,353 cab-hours). Peak is 3,093 cabs at 6 pm, versus 3,235 under the usual rule.
+- The reduction is concentrated late: late evening (8 pm to midnight) averages 258 fewer cabs per hour, and evening rush (4 pm to 8 pm) averages 167 fewer.
+- Largest cuts: Midtown Center, 328 fewer cab-hours, with 64 fewer cabs at 9 pm. Also Times Sq/Theatre District (192 fewer, 46 fewer at 10 pm), Upper East Side North (190 fewer) and Upper East Side South (181 fewer).
+- Airports get more cabs: LaGuardia adds 145 cab-hours, up to 32 more cabs at 9 pm; JFK adds 50 cab-hours, up to 18 more at 8 pm."
+2025-09-15,ordinary Mon,31,0,,False,False,True,130,"- Monday 15 September 2025, no holiday. Midtown forecast: 20 to 28°C, no precipitation, no snow, wind up to 19 km/h. No NWS alerts in force.
+- GBM plans 43,210 cab-hours against 36,504 under the usual rule: 6,706 more, or 18%.
+- The gap concentrates in the evening rush (4 pm to 8 pm), up 551 cabs per hour on average. Overnight (12 am to 6 am) runs 93 fewer per hour.
+- Biggest adds: Upper East Side South (+647 cab-hours, +55 at 6 pm), Upper East Side North (+630, +58 at 5 pm), Midtown Center (+479, +55 at 7 pm).
+- Biggest cuts: JFK Airport (115 fewer cab-hours, 34 fewer at 1 am) and Penn Station/Madison Sq West (83 fewer, 46 fewer at 11 pm). LaGuardia adds 57 cab-hours."
