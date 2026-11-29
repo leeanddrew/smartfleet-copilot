@@ -15,8 +15,10 @@ A stakeholder-facing Streamlit app that embeds the Project 1 model. No RAG or au
 - **LLM feature A, AI briefing:** one call per day turns the computed numbers into a short dispatcher note.
 - **LLM feature B, ask-the-map chat:** plain-English Q&A answered through 2–3 simple data-lookup tools.
 - **Backtest mode** (clearly labeled): reveal actual pickups and the $ each model's errors cost, using the P1 cost model.
-- `docs/project2_plan.pdf` is the earlier, heavier plan (analog-day RAG, override agent). It is **superseded**; ignore its
-  agent/RAG parts.
+- `docs/project2_plan.pdf` is the current 2-page plan, built by `docs/build_plan.py` (run with the P1 .venv, which has
+  reportlab). The earlier 8-page plan (analog-day RAG, override agent) is superseded; it survives only in git history.
+- Dollar framing: day-ahead GBM costs $97.3M/yr vs $129.2M for the four-week average ($31.9M saved). The P1 README's
+  $99.3M / $29.8M is the observed-weather GBM, which the app does not use.
 
 ## Evaluation (proportionate)
 - Briefing accuracy: automated check that every number in the briefing matches the data (~30 days incl. storms, holidays).
