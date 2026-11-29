@@ -7,6 +7,8 @@ usual four-week-average rule (**naive**), next to tomorrow's weather and NWS ale
 and answers plain-English questions about the plan; a labeled backtest reveals what actually happened and what each
 model's errors cost. *15.071 The AI Edge, Project 2.* Plan: [`docs/project2_plan.pdf`](docs/project2_plan.pdf).
 
+![Demo: the storm night of 25 Jan 2026, from map and AI briefing to ask-the-map and the reveal](docs/demo.gif)
+
 ## Architecture
 
 ```mermaid
@@ -92,6 +94,7 @@ that led to fixes. These are smoke tests on one cheap model, not statistical gua
 | `data/p1/` | P1 exports: test-year forecasts and actuals, hourly history, ride values, zone shapes, weather forecasts, NWS alerts; `manifest.json` records the P1 commit and validation checks |
 | `scripts/` | Rebuild `data/p1/` from a P1 checkout (run in the P1 environment): `export_from_p1.py` (stops unless it reproduces P1's published figures), `export_p1_raw.py` |
 | `eval/` | E1, E2 scripts, results, E3 gallery |
+| `docs/` | 2-page plan (`build_plan.py` builds it), `demo.gif`, and the Playwright scripts that capture both from the running app |
 
 ## Limitations
 
