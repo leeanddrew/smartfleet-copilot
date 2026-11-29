@@ -1,0 +1,26 @@
+{
+  "source_repo": "https://github.com/leeanddrew/ai-edge-nyc-taxi-demand",
+  "source_commit": "39a41e1b4233dac017f3f322c583f57b37a4d324",
+  "model_table_file": "model_table.csv",
+  "model_table_sha256": "326c26548572148bad2e8d67b8512cd8699a019fa4166256db6cf0224ced6fa0",
+  "rows": {
+    "forecasts_test": 429240,
+    "cv_residuals": 216384,
+    "history_hourly": 1504741,
+    "ride_values": 1176,
+    "zones": 49
+  },
+  "cost_model": {
+    "rides_per_cab_hour": 2.5,
+    "idle_cost_per_cab_hour": 18.6828,
+    "pass_through": {
+      "Manhattan": 4.75,
+      "Queens": 6.75
+    }
+  },
+  "checks": {
+    "cost_gbm_obs_weather_usd_per_yr": 99343429.0,
+    "cost_four_week_avg_usd_per_yr": 129166880.0,
+    "test_mae_gbm_dayahead": 13.638
+  }
+}

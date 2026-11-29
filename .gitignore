@@ -1,0 +1,20 @@
+# Secrets: API keys live in .env (copy .env.example), never in git
+.env
+
+# Large or regenerable data (data/p1/ IS committed: small, needed to run)
+data/raw/
+data/cache/
+data/llm_cache/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*:Zone.Identifier

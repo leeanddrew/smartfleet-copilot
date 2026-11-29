@@ -1,0 +1,8 @@
+# Core (data + tools). LLM SDK, Streamlit and the embedding model are added once the
+# Parley endpoint format is confirmed.
+numpy==2.5.4
+pandas==3.1.0
+pyarrow==26.0.0
+requests==2.34.2
+# only for scripts/export_from_p1.py (run inside the Project 1 environment)
+joblib==1.6.0
