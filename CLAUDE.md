@@ -1,0 +1,39 @@
+# SmartFleet Copilot: project context
+
+15.071 The AI Edge, Project 2 (generative / agentic AI). Due **Mon 8 Dec 2026**, Demo Day 9 Dec.
+Builds on Project 1: github.com/leeanddrew/ai-edge-nyc-taxi-demand (local checkout: `../ai-edge-nyc-taxi-demand`).
+
+## Scope (decided 29 Nov 2026): keep it simple
+A stakeholder-facing Streamlit app that embeds the Project 1 model. No RAG or autonomous agents unless clearly needed.
+
+- **Stakeholder:** fleet operations manager, the night before.
+- **Replay mode:** pick any date in the test year (Sep 2025 – Aug 2026) and view it as of the night before. TLC data
+  lags months, so live forecasting is impossible; say so in the README.
+- **Map:** 49 zones (47 Manhattan + JFK + LGA), colored by **GBM minus naive** (four-week average) cabs. Hour slider;
+  click a zone for an hourly naive-vs-GBM chart. Cabs = forecast ÷ 2.5 rides per cab-hour.
+- **Tomorrow panel:** weather (archived Open-Meteo *forecasts* from P1 raw data) and NWS alert flags.
+- **LLM feature A, AI briefing:** one call per day turns the computed numbers into a short dispatcher note.
+- **LLM feature B, ask-the-map chat:** plain-English Q&A answered through 2–3 simple data-lookup tools.
+- **Backtest mode** (clearly labeled): reveal actual pickups and the $ each model's errors cost, using the P1 cost model.
+- `docs/project2_plan.pdf` is the earlier, heavier plan (analog-day RAG, override agent). It is **superseded**; ignore its
+  agent/RAG parts.
+
+## Evaluation (proportionate)
+- Briefing accuracy: automated check that every number in the briefing matches the data (~30 days incl. storms, holidays).
+- ~25 golden chat questions, including ones it should refuse (Brooklyn, other dates, "what actually happened tomorrow?").
+- A handful of annotated successes and failures for the README and slides.
+
+## Data
+- `data/p1/` (committed): exported by `scripts/export_from_p1.py`, validated against the P1 README ($99.3M / $129.2M
+  yearly error cost, day-ahead MAE 13.64). Use `gbm_dayahead` (no observed weather) as "GBM" and `four_week_avg` as "naive".
+- Still to export: the 49 zone shapes (from P1 `data/raw/taxi_zones.zip`) and test-year weather forecasts
+  (P1 `data/raw/weather_gfs_global_*.json`).
+- `ride_values.parquet` comes from test-year fares (the P1 method). Fine for the $ backtest, which matches P1.
+
+## LLM
+- Access via **MIT Parley** API, **~$30 budget**. Endpoint format (Anthropic vs OpenAI style) and model names are not yet
+  confirmed; config lives in `.env` (see `.env.example`), which must never be committed.
+- Develop on a cheap model; cache LLM responses to disk (`data/llm_cache/`, git-ignored) so reruns cost nothing.
+
+## Deliverables
+2-min video and 5–10 slides for the ops manager; a one-page README for an ML engineer (architecture, setup, usage).

@@ -1,16 +1,16 @@
 # SmartFleet Copilot
 
-An LLM agent that turns a day-ahead taxi-demand forecast into a reviewed nightly fleet plan.
+A dispatch dashboard for NYC yellow-cab fleets that puts the
+[Project 1 demand forecast](https://github.com/leeanddrew/ai-edge-nyc-taxi-demand) in front of the people who use it.
 
-Each night a fleet operations manager decides how many cabs to stage in each NYC zone tomorrow. The
-[Project 1 forecast](https://github.com/leeanddrew/ai-edge-nyc-taxi-demand) is accurate on normal days, but it
-cannot read: on the two 2026 winter storms it predicted 2.4–3.8× the rides that came, and it misses parades,
-marathons and road closures. SmartFleet Copilot reads tomorrow's NWS alerts and NYC event permits, retrieves
-similar past days, proposes adjustments backed by that evidence, and hands the manager a briefing to approve.
+Each night a fleet operations manager decides how many cabs to stage in each zone tomorrow. SmartFleet Copilot shows
+tomorrow's dispatch on a map of the 49 busiest zones, comparing the gradient-boosting forecast with the usual
+four-week-average rule, alongside tomorrow's weather and NWS alerts. An LLM writes a short briefing for the
+dispatcher and answers plain-English questions about the plan. A labeled backtest mode reveals what actually
+happened and what each model's mistakes cost.
 
-> **Status: work in progress** (15.071 The AI Edge, Project 2, due 8 Dec 2026). The full plan is in
-> [`docs/project2_plan.pdf`](docs/project2_plan.pdf). This README becomes the one-page technical guide
-> (architecture, setup, usage, results) as the build progresses.
+> **Status: work in progress** (15.071 The AI Edge, Project 2, due 8 Dec 2026). This README becomes the one-page
+> technical guide (architecture, setup, usage, results) as the build progresses.
 
 ## Repository
 
