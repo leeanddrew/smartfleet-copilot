@@ -168,7 +168,10 @@ def main():
                        "pass_through": PASS_THROUGH},
         "checks": checks,
     }
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    mpath = out / "manifest.json"  # keep entries written by scripts/export_p1_raw.py
+    old = json.loads(mpath.read_text()) if mpath.exists() else {}
+    manifest = {**old, **manifest, "rows": {**old.get("rows", {}), **manifest["rows"]}}
+    mpath.write_text(json.dumps(manifest, indent=2) + "\n")
     for f in sorted(out.iterdir()):
         print(f"  wrote {f.name:24s} {f.stat().st_size / 1e6:6.1f} MB")
 

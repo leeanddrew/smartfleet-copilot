@@ -28,8 +28,8 @@ A stakeholder-facing Streamlit app that embeds the Project 1 model. No RAG or au
 ## Data
 - `data/p1/` (committed): exported by `scripts/export_from_p1.py`, validated against the P1 README ($99.3M / $129.2M
   yearly error cost, day-ahead MAE 13.64). Use `gbm_dayahead` (no observed weather) as "GBM" and `four_week_avg` as "naive".
-- Still to export: the 49 zone shapes (from P1 `data/raw/taxi_zones.zip`) and test-year weather forecasts
-  (P1 `data/raw/weather_gfs_global_*.json`).
+- Zone shapes, test-year weather and NWS alerts come from P1 raw files via `scripts/export_p1_raw.py`.
+- `smartfleet/data.py` keeps actual pickups behind `reveal_*` functions; plan views and (later) the LLM must not use them.
 - `ride_values.parquet` comes from test-year fares (the P1 method). Fine for the $ backtest, which matches P1.
 
 ## LLM

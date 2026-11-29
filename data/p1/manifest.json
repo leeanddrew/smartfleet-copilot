@@ -8,7 +8,10 @@
     "cv_residuals": 216384,
     "history_hourly": 1504741,
     "ride_values": 1176,
-    "zones": 49
+    "zones": 49,
+    "zones_geojson": 49,
+    "weather_test": 8760,
+    "alerts_test": 147
   },
   "cost_model": {
     "rides_per_cab_hour": 2.5,
@@ -22,5 +25,11 @@
     "cost_gbm_obs_weather_usd_per_yr": 99343429.0,
     "cost_four_week_avg_usd_per_yr": 129166880.0,
     "test_mae_gbm_dayahead": 13.638
+  },
+  "raw_exports": {
+    "script": "scripts/export_p1_raw.py",
+    "weather": "Open-Meteo historical forecast API, model gfs_global, Midtown point (40.754, -73.984), NYC local",
+    "alerts": "IEM watch/warning archive, office OKX, zones NYZ072, NYZ178, NYZ176",
+    "zone_simplify_tolerance_ft": 60
   }
 }
