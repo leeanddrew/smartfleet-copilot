@@ -1,5 +1,9 @@
 # SmartFleet Copilot
 
+#### Authors: Andrew Lee, Nafisah Abdulsalam, Olumayokun Awe, Ignacio Vazquez
+
+---
+
 A night-before dispatch dashboard for a NYC yellow-cab fleet, built on the
 [Project 1 demand forecast](https://github.com/leeanddrew/ai-edge-nyc-taxi-demand). A map of the 49 busiest zones
 (47 Manhattan + JFK + LaGuardia) shows where the gradient-boosting forecast (**GBM**) wants more or fewer cabs than the
