@@ -1,7 +1,7 @@
 # E3: annotated successes and failures
 
 Real outputs from `claude-haiku-5-5` through MIT Parley, collected while building and evaluating the app (E1 briefing
-check, E2 chat golden set). Each failure lists the fix that followed. Full outputs: `eval/results/`.
+check, E2 chat golden set, E4 event scout backtest). Each failure lists the fix that followed. Full outputs: `eval/results/`.
 
 ## Successes
 
@@ -60,9 +60,46 @@ summed three hours and called it *"352 cabs"*; it is 352 cab-hours. Elsewhere it
 difference of +8"*, because each figure had been rounded separately. *Fixes:* the tool labels window totals as
 cab-hours with a note, the prompt asks for hour-by-hour cabs, and every difference is computed from the rounded figures.
 
+## Event scout (E4, all 365 test days)
+
+**9. St Patrick's Day: an alert where the forecast went most wrong (Tue 17 Mar 2026).** The scout found last year's
+parade, measured it (Midtown at 56% of the usual rule, normal range 85–107%) and flagged Central Park, Midtown Center
+and Midtown North, 11 am–5 pm:
+
+> The St. Patrick's Day Parade closes the Fifth Avenue and 43rd-47th Street area, and last year pickups fell sharply
+> in Central Park, Midtown Center and Midtown North during the parade.
+
+GBM planned 1,677 cab-hours there, *more* than the usual rule (1,460); 785 were needed. The marathon alert
+(2 Nov 2025) is similar: GBM 1,751 cab-hours, actual 1,091.
+
+**10. Most days, nothing (v2).** On ordinary days the scout reads 10–17 permits (school field days, rallies, park
+programmes, block parties) and dismisses them, often after measuring last year's edition and finding it inside its
+normal range. Alerts fire on 36 of 365 days.
+
+**11. Spillover flags and the model's confidence were noise (v1).** The first run also flagged "more pickups" next to
+closures; those were right on 55% of zone-hours, and GBM's error there was no worse than usual (14% vs 14%). The
+model's own high/medium/low confidence did not separate good flags from bad. *Fix:* closure flags only, and code sets
+the level: **alert** when the last edition ran at ≤ 70% of the usual rule and outside its normal range, otherwise
+**watch** (listed, not mapped). The cutoff was chosen on the v1 results; chosen on Sep–Feb alone it held on Mar–Aug.
+
+**12. "Like last time" overshoots (v1).** We first showed "GBM plans X cab-hours; like last time it would be Y", with
+Y = usual rule × last edition's share. Scored as a forecast it cost 1.8–2.3× more than GBM's errors on the same
+zone-hours: one past edition exaggerates the next one's effect, and GBM already captures part of it (holidays). *Fix:*
+the app shows the measured share as evidence and makes no numeric what-if.
+
+**13. Two misses traced to data, not reasoning.** *Marathon (v1):* its permits are named after staging parks with no
+street closure, and the search for "marathon" returned only this October's set-up permits, so the scout never saw last
+year's race. *Fixes:* the marathon joined the curated list (its closures are run by the city, not permitted), and
+`find_past_events` lists matches from about a year earlier first. *Halloween parade (v2):* the 2025 permit ended
+"01:00" on its start date, so the parade looked like a 6–7 am event and was rightly dismissed. *Fix:* end times at or
+before the start roll to the next day. Both are now alerts.
+
 ## Known limitations (not fixed, by design)
 
 - The storm caution is qualitative. Sizing a storm cut ("cut 50%") needs evidence from past storm days, the
   analog-day retrieval of the earlier plan, which we dropped to keep the scope small.
 - Explanations are context only (last week, alerts, weather, holiday). The LLM cannot see why the GBM made its forecast.
 - One run per configuration on a cheap model; the evals are smoke tests, not statistical guarantees.
+- Event alerts cover street events only: no ticketed venues (Madison Square Garden, Javits) and no flight delays.
+  UN General Assembly week, Columbus Day and the tree lighting stay at "watch" because their last editions did not cut
+  pickups enough in the zones the scout chose.

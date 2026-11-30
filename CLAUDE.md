@@ -14,6 +14,12 @@ A stakeholder-facing Streamlit app that embeds the Project 1 model. No RAG or au
 - **Tomorrow panel:** weather (archived Open-Meteo *forecasts* from P1 raw data) and NWS alert flags.
 - **LLM feature A, AI briefing:** one call per day turns the computed numbers into a short dispatcher note.
 - **LLM feature B, ask-the-map chat:** plain-English Q&A answered through 2–3 simple data-lookup tools.
+- **LLM feature C, event scout agent** (added 30 Nov 2026, branch `feature/event-agent`): a tool-use agent reviews the
+  day's NYC event permits (`data/events/`, from `scripts/export_events.py`) plus `major_events.csv` (hand-curated annual
+  events with no permit), finds last year's edition, measures its effect (`events.past_effect`, only dates ≤ day − 2),
+  and submits flags. Code validates every flag and computes every number; the GBM forecast is never changed. Shown as
+  map outlines + an "Event alerts" panel. Evaluated by `eval/check_events.py` (E4) over all 365 test days. Scope stays
+  the replay test year; no live data.
 - **Backtest mode** (clearly labeled): reveal actual pickups and the $ each model's errors cost, using the P1 cost model.
 - `docs/project2_plan.pdf` is the current 2-page plan, built by `docs/build_plan.py` (run with the P1 .venv, which has
   reportlab). The earlier 8-page plan (analog-day RAG, override agent) is superseded; it survives only in git history.

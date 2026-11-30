@@ -1,0 +1,330 @@
+{
+ "Battery Park City": [
+  "TriBeCa/Civic Center",
+  "World Trade Center"
+ ],
+ "Central Harlem": [
+  "Central Park",
+  "East Harlem North",
+  "East Harlem South",
+  "Morningside Heights"
+ ],
+ "Central Park": [
+  "Central Harlem",
+  "East Harlem South",
+  "Lincoln Square East",
+  "Manhattan Valley",
+  "Midtown North",
+  "Upper East Side North",
+  "Upper East Side South",
+  "Upper West Side North",
+  "Upper West Side South"
+ ],
+ "Clinton East": [
+  "Clinton West",
+  "East Chelsea",
+  "Garment District",
+  "Lincoln Square East",
+  "Lincoln Square West",
+  "Midtown North",
+  "Times Sq/Theatre District",
+  "West Chelsea/Hudson Yards"
+ ],
+ "Clinton West": [
+  "Clinton East",
+  "Lincoln Square East",
+  "Lincoln Square West",
+  "West Chelsea/Hudson Yards"
+ ],
+ "East Chelsea": [
+  "Clinton East",
+  "Flatiron",
+  "Garment District",
+  "Meatpacking/West Village West",
+  "Penn Station/Madison Sq West",
+  "West Chelsea/Hudson Yards",
+  "West Village"
+ ],
+ "East Harlem North": [
+  "Central Harlem",
+  "East Harlem South"
+ ],
+ "East Harlem South": [
+  "Central Harlem",
+  "Central Park",
+  "East Harlem North",
+  "Upper East Side North",
+  "Yorkville East",
+  "Yorkville West"
+ ],
+ "East Village": [
+  "Gramercy",
+  "Greenwich Village North",
+  "Greenwich Village South",
+  "Little Italy/NoLiTa",
+  "Lower East Side",
+  "Union Sq"
+ ],
+ "Financial District North": [
+  "World Trade Center"
+ ],
+ "Flatiron": [
+  "East Chelsea",
+  "Greenwich Village North",
+  "Penn Station/Madison Sq West",
+  "Union Sq",
+  "West Village"
+ ],
+ "Garment District": [
+  "Clinton East",
+  "East Chelsea",
+  "Midtown Center",
+  "Midtown South",
+  "Penn Station/Madison Sq West",
+  "Times Sq/Theatre District"
+ ],
+ "Gramercy": [
+  "East Village",
+  "Greenwich Village North",
+  "Kips Bay",
+  "Midtown South",
+  "Murray Hill",
+  "Union Sq"
+ ],
+ "Greenwich Village North": [
+  "East Village",
+  "Flatiron",
+  "Gramercy",
+  "Greenwich Village South",
+  "Union Sq",
+  "West Village"
+ ],
+ "Greenwich Village South": [
+  "East Village",
+  "Greenwich Village North",
+  "Hudson Sq",
+  "Little Italy/NoLiTa",
+  "Lower East Side",
+  "SoHo",
+  "West Village"
+ ],
+ "Hudson Sq": [
+  "Greenwich Village South",
+  "Meatpacking/West Village West",
+  "SoHo",
+  "TriBeCa/Civic Center",
+  "West Village"
+ ],
+ "Kips Bay": [
+  "Gramercy",
+  "Murray Hill",
+  "UN/Turtle Bay South"
+ ],
+ "Lenox Hill East": [
+  "Lenox Hill West",
+  "Sutton Place/Turtle Bay North",
+  "Yorkville East",
+  "Yorkville West"
+ ],
+ "Lenox Hill West": [
+  "Lenox Hill East",
+  "Midtown East",
+  "Sutton Place/Turtle Bay North",
+  "Upper East Side North",
+  "Upper East Side South",
+  "Yorkville East",
+  "Yorkville West"
+ ],
+ "Lincoln Square East": [
+  "Central Park",
+  "Clinton East",
+  "Clinton West",
+  "Lincoln Square West",
+  "Midtown North",
+  "Upper West Side South"
+ ],
+ "Lincoln Square West": [
+  "Clinton East",
+  "Clinton West",
+  "Lincoln Square East",
+  "Upper West Side South"
+ ],
+ "Little Italy/NoLiTa": [
+  "East Village",
+  "Greenwich Village South",
+  "Lower East Side",
+  "SoHo",
+  "TriBeCa/Civic Center"
+ ],
+ "Lower East Side": [
+  "East Village",
+  "Greenwich Village South",
+  "Little Italy/NoLiTa"
+ ],
+ "Manhattan Valley": [
+  "Central Park",
+  "Upper West Side North"
+ ],
+ "Meatpacking/West Village West": [
+  "East Chelsea",
+  "Hudson Sq",
+  "West Chelsea/Hudson Yards",
+  "West Village"
+ ],
+ "Midtown Center": [
+  "Garment District",
+  "Midtown East",
+  "Midtown North",
+  "Midtown South",
+  "Murray Hill",
+  "Times Sq/Theatre District"
+ ],
+ "Midtown East": [
+  "Lenox Hill West",
+  "Midtown Center",
+  "Midtown North",
+  "Murray Hill",
+  "Sutton Place/Turtle Bay North",
+  "UN/Turtle Bay South",
+  "Upper East Side South"
+ ],
+ "Midtown North": [
+  "Central Park",
+  "Clinton East",
+  "Lincoln Square East",
+  "Midtown Center",
+  "Midtown East",
+  "Times Sq/Theatre District",
+  "Upper East Side South"
+ ],
+ "Midtown South": [
+  "Garment District",
+  "Gramercy",
+  "Midtown Center",
+  "Murray Hill",
+  "Penn Station/Madison Sq West",
+  "Times Sq/Theatre District",
+  "Union Sq"
+ ],
+ "Morningside Heights": [
+  "Central Harlem"
+ ],
+ "Murray Hill": [
+  "Gramercy",
+  "Kips Bay",
+  "Midtown Center",
+  "Midtown East",
+  "Midtown South",
+  "UN/Turtle Bay South",
+  "Union Sq"
+ ],
+ "Penn Station/Madison Sq West": [
+  "East Chelsea",
+  "Flatiron",
+  "Garment District",
+  "Midtown South",
+  "Union Sq"
+ ],
+ "SoHo": [
+  "Greenwich Village South",
+  "Hudson Sq",
+  "Little Italy/NoLiTa",
+  "TriBeCa/Civic Center"
+ ],
+ "Sutton Place/Turtle Bay North": [
+  "Lenox Hill East",
+  "Lenox Hill West",
+  "Midtown East",
+  "UN/Turtle Bay South",
+  "Upper East Side South"
+ ],
+ "Times Sq/Theatre District": [
+  "Clinton East",
+  "Garment District",
+  "Midtown Center",
+  "Midtown North",
+  "Midtown South"
+ ],
+ "TriBeCa/Civic Center": [
+  "Battery Park City",
+  "Hudson Sq",
+  "Little Italy/NoLiTa",
+  "SoHo",
+  "World Trade Center"
+ ],
+ "UN/Turtle Bay South": [
+  "Kips Bay",
+  "Midtown East",
+  "Murray Hill",
+  "Sutton Place/Turtle Bay North"
+ ],
+ "Union Sq": [
+  "East Village",
+  "Flatiron",
+  "Gramercy",
+  "Greenwich Village North",
+  "Midtown South",
+  "Murray Hill",
+  "Penn Station/Madison Sq West",
+  "West Village"
+ ],
+ "Upper East Side North": [
+  "Central Park",
+  "East Harlem South",
+  "Lenox Hill West",
+  "Upper East Side South",
+  "Yorkville West"
+ ],
+ "Upper East Side South": [
+  "Central Park",
+  "Lenox Hill West",
+  "Midtown East",
+  "Midtown North",
+  "Sutton Place/Turtle Bay North",
+  "Upper East Side North"
+ ],
+ "Upper West Side North": [
+  "Central Park",
+  "Manhattan Valley",
+  "Upper West Side South"
+ ],
+ "Upper West Side South": [
+  "Central Park",
+  "Lincoln Square East",
+  "Lincoln Square West",
+  "Upper West Side North"
+ ],
+ "West Chelsea/Hudson Yards": [
+  "Clinton East",
+  "Clinton West",
+  "East Chelsea",
+  "Meatpacking/West Village West"
+ ],
+ "West Village": [
+  "East Chelsea",
+  "Flatiron",
+  "Greenwich Village North",
+  "Greenwich Village South",
+  "Hudson Sq",
+  "Meatpacking/West Village West",
+  "Union Sq"
+ ],
+ "World Trade Center": [
+  "Battery Park City",
+  "Financial District North",
+  "TriBeCa/Civic Center"
+ ],
+ "Yorkville East": [
+  "East Harlem South",
+  "Lenox Hill East",
+  "Lenox Hill West",
+  "Yorkville West"
+ ],
+ "Yorkville West": [
+  "East Harlem South",
+  "Lenox Hill East",
+  "Lenox Hill West",
+  "Upper East Side North",
+  "Yorkville East"
+ ]
+}

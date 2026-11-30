@@ -11,12 +11,17 @@ import streamlit as st
 
 from smartfleet import chat, llm
 from smartfleet import data as D
+from smartfleet import events as E
 from smartfleet.briefing import write_briefing
+from smartfleet.event_agent import ALERT_SHARE, scout
 
 st.set_page_config(page_title="SmartFleet Copilot", page_icon="🚕", layout="wide")
 
 # Colors (dataviz reference palette): GBM = series 1 blue, naive = series 2 orange, actual = primary ink.
 GBM_C, NAIVE_C, ACTUAL_C, MUTED = "#257de0", "#f47230", "#191919", "#666666"
+# Event alerts: outlines on top of the red/blue fill, so neither red nor blue
+EVENT_C = {"fewer_pickups": "#d99a00", "more_pickups": "#00a37a"}
+EVENT_WORD = {"fewer_pickups": "Fewer pickups", "more_pickups": "More pickups"}
 DIVERGING = [[0, "#0f4a96"], [0.25, "#84b9f3"], [0.5, "#efefef"], [0.75, "#f2a0a0"], [1, "#b3282a"]]
 SEQUENTIAL = [[0, "#eaf3fe"], [0.35, "#9dc8f7"], [0.7, "#257de0"], [1, "#0e3d7e"]]
 ALL_ZONES = "All 49 zones"
@@ -31,10 +36,26 @@ def fmt_when(ts: pd.Timestamp) -> str:
     return f"{ts:%a %-d %b}, {fmt_hour(ts.hour)}"
 
 
+def fmt_span(a: int, b: int) -> str:
+    return f"{fmt_hour(a)}–{'midnight' if b == 24 else fmt_hour(b)}"
+
+
+def zone_centers() -> dict:
+    """Rough label point per zone: the mean of its outline's vertices."""
+    out = {}
+    for f in D.zone_shapes()["features"]:
+        g = f["geometry"]
+        rings = [g["coordinates"][0]] if g["type"] == "Polygon" else [p[0] for p in g["coordinates"]]
+        ring = max(rings, key=len)
+        out[f["properties"]["zone_name"]] = (sum(x for x, _ in ring) / len(ring), sum(y for _, y in ring) / len(ring))
+    return out
+
+
 cached = st.cache_data(show_spinner=False)
 plan, weather, alerts_known = cached(D.plan), cached(D.weather), cached(D.alerts_known)
 reveal_actuals, reveal_cost = cached(D.reveal_actuals), cached(D.reveal_cost)
 briefing_for = cached(write_briefing)  # also cached on disk by smartfleet.llm
+scout_for = cached(scout)  # likewise
 
 # ---------------------------------------------------------------- controls
 first, last = D.date_range()
@@ -47,7 +68,8 @@ day = c1.date_input("Plan for", value=start_day, min_value=first, max_value=last
                     help="Replay mode: any day in the Project 1 test year, seen as of 6 pm the night before.")
 metric = c2.radio("Map shows", ["GBM minus naive", "GBM cabs", "Naive cabs"], horizontal=True,
                   help="Naive = four-week same-hour average (today's rule). GBM = Project 1 gradient boosting.")
-hour = c3.slider("Hour", 0, 23, 18, format="%d:00")
+st.session_state.setdefault("hour", 18)
+hour = c3.slider("Hour", 0, 23, format="%d:00", key="hour")
 
 cut = D.cutoff(day)
 st.markdown(f"## Tomorrow's dispatch: {day:%A %-d %B %Y}")
@@ -56,6 +78,18 @@ st.caption(f"As of {fmt_when(pd.Timestamp(cut))} the night before · 49 zones (4
 
 p = plan(day)
 at_hour = p[p.hour == hour]
+
+# event scout (LLM feature C): flags are validated and their numbers computed by code; the forecast is unchanged
+scouted, scout_error = None, None
+if llm.configured():
+    try:
+        with st.spinner("Scouting tomorrow's events..."):
+            scouted = scout_for(day)
+    except anthropic.APIError as e:
+        scout_error = str(e)
+flags = [f for f in scouted["flags"] if f["level"] == "alert"] if scouted else []  # map + alert boxes
+watches = [f for f in scouted["flags"] if f["level"] == "watch"] if scouted else []  # weaker: listed only
+live_flags = [f for f in flags if f["start_hour"] <= hour < f["end_hour"]]
 by_hour = p.groupby("hour")[["gbm_cabs", "naive_cabs"]].sum()
 
 left, right = st.columns([1.55, 1], gap="large")
@@ -93,11 +127,77 @@ with left:
         fig.add_choroplethmap(geojson=D.zone_shapes(), featureidkey="properties.zone_id", locations=z_sel.zone_id,
                               z=[0] * len(z_sel), colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]],
                               showscale=False, marker_line_width=3, marker_line_color=ACTUAL_C, hoverinfo="skip")
-    fig.update_layout(map=dict(style="carto-positron", center=dict(lat=40.752, lon=-73.885), zoom=9.95),
-                      height=560, margin=dict(l=0, r=0, t=0, b=0))
+    centers = zone_centers()
+    for direction in EVENT_C:  # outline zones with an event alert at this hour, and mark them ▼ / ▲
+        fz = {z: f for f in live_flags if f["direction"] == direction for z in f["zones"]}
+        if not fz:
+            continue
+        ids = p.drop_duplicates("zone_name").set_index("zone_name").loc[list(fz), "zone_id"]
+        fig.add_choroplethmap(geojson=D.zone_shapes(), featureidkey="properties.zone_id", locations=ids,
+                              z=[0] * len(ids), colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]],
+                              showscale=False, marker_line_width=3.5, marker_line_color=EVENT_C[direction],
+                              hoverinfo="skip")
+        fig.add_scattermap(lon=[centers[z][0] for z in fz], lat=[centers[z][1] for z in fz], mode="markers",
+                           marker=dict(size=11, color=EVENT_C[direction]),
+                           hovertext=[f"<b>{z}</b><br>{EVENT_WORD[direction]}: {f['event_name']}<br>"
+                                      f"{fmt_span(f['start_hour'], f['end_hour'])}" for z, f in fz.items()],
+                           hoverinfo="text", showlegend=False)
+    # portrait framing: Manhattan plus both airports, so the map is tall enough to sit beside the right panel
+    fig.update_layout(map=dict(style="carto-positron", center=dict(lat=40.742, lon=-73.885), zoom=10.3),
+                      height=660, margin=dict(l=0, r=0, t=0, b=0))
     st.caption(f"**{metric}** at **{fmt_hour(hour)}**. Click a zone for its hourly plan."
-               + (" Red: GBM stages more cabs than the usual rule; blue: fewer." if col == "diff_cabs" else ""))
+               + (" Red: GBM stages more cabs than the usual rule; blue: fewer." if col == "diff_cabs" else "")
+               + (" Gold outline and dot: an event alert at this hour (fewer pickups expected)."
+                  if live_flags else f" {len(flags)} event alert(s) at other hours." if flags else ""))
     st.plotly_chart(fig, on_select="rerun", selection_mode="points", key="map", width="stretch")
+
+    # ------------------------------------------------------------ event alerts (under the map they annotate)
+    st.markdown("#### :material/campaign: Event alerts")
+    if not llm.configured():
+        st.info("Add your Parley key to `.env` to scout tomorrow's events.")
+    elif scout_error:
+        st.error(f"Event scout unavailable: {scout_error}")
+    else:
+        if not flags:
+            st.markdown(f":material/check_circle: No event alert. None of tomorrow's {len(scouted['candidates'])} "
+                        "permits and major events has a past edition that clearly cut pickups.")
+        for i, f in enumerate(flags):
+            a, pl = f["analog"], f["plan"]
+            st.warning("  \n".join([
+                f"**▼ {f['event_name']} · {fmt_span(f['start_hour'], f['end_hour'])}** · fewer pickups expected in "
+                f"{', '.join(f['zones'])}",
+                f["reason"],
+                f"Last edition ({a['date']}): **{a['share_of_usual']:.0%}** of usual pickups (normal "
+                f"{a['normal_range'][0]:.0%}–{a['normal_range'][1]:.0%}). GBM plans **{pl['gbm_cab_hours']:,}** "
+                f"cab-hours here (usual rule {pl['usual_rule_cab_hours']:,}) and does not know about the event."]),
+                icon=":material/event:")
+            b1, b2, _ = st.columns([1, 1, 2.2])
+            b1.button("Show on map", key=f"evmap_{i}", icon=":material/map:", width="stretch",
+                      on_click=lambda h=f["start_hour"], z=f["zones"][0]: st.session_state.update(hour=h, zone=z))
+            if f.get("source_url"):
+                b2.link_button("Permit record", f["source_url"], icon=":material/open_in_new:", width="stretch")
+        e1, e2 = st.columns(2)
+        if watches:
+            with e1.expander(f"On the radar: {len(watches)} weaker signal(s)"):
+                for f in watches:
+                    a = f["analog"]
+                    ev = (f"last edition {a['share_of_usual']:.0%} of usual (normal {a['normal_range'][0]:.0%}–"
+                          f"{a['normal_range'][1]:.0%})" if a else "no earlier edition measured")
+                    st.markdown(f"**{f['event_name']}** · {fmt_span(f['start_hour'], f['end_hour'])} · "
+                                f"{', '.join(f['zones'])}  \n{f['reason']} *({ev})*")
+                st.caption("Not shown on the map: in the backtest, flags without a clear past effect were right "
+                           "about half the time.")
+        with (e2 if watches else e1).expander("How the scout decided"):
+            st.caption(f"An AI agent ({scouted['model']}) reviewed {len(scouted['candidates'])} NYC event permits and "
+                       "annual major events and looked up earlier editions. Code checks every flag, computes every "
+                       f"number and decides what becomes an alert: last edition at or below {ALERT_SHARE:.0%} of the "
+                       "usual rule and outside its normal range. The GBM forecast is not changed.")
+            st.markdown(scouted["dismissed_summary"] or "(no summary)")
+            for n, a_, _ in scouted["tool_calls"]:
+                if n != "submit_flags":
+                    st.caption(f"{n}({', '.join(f'{k}={v!r}' for k, v in a_.items())})")
+            for r in scouted["rejected"]:
+                st.caption(f":material/block: Rejected flag for {r.get('event_id')}: {r['rejected_because']}")
 
 # ---------------------------------------------------------------- tomorrow panel
 with right:
@@ -149,9 +249,12 @@ with right:
                 f"(**{(day_g / day_n - 1):+.0%}**).")
 
     top = at_hour.sort_values("diff_cabs")
-    lines = [f"- {r.zone_name}: {r.diff_cabs:+.0f} ({r.naive_cabs:.0f} → {r.gbm_cabs:.0f})"
-             for r in pd.concat([top.tail(3).iloc[::-1], top.head(3)]).itertuples()]
-    st.markdown(f"**Biggest GBM changes at {fmt_hour(hour)}** (cabs, naive → GBM)\n" + "\n".join(lines))
+    st.markdown(f"**Biggest GBM changes at {fmt_hour(hour)}** (cabs, naive → GBM)")
+    c_add, c_cut = st.columns(2)
+    c_add.markdown("Adds  \n" + "  \n".join(f"{r.zone_name}: **{r.diff_cabs:+.0f}** ({r.naive_cabs:.0f} → "
+                                              f"{r.gbm_cabs:.0f})" for r in top.tail(3).iloc[::-1].itertuples()))
+    c_cut.markdown("Cuts  \n" + "  \n".join(f"{r.zone_name}: **{r.diff_cabs:+.0f}** ({r.naive_cabs:.0f} → "
+                                              f"{r.gbm_cabs:.0f})" for r in top.head(3).itertuples()))
 
 # ---------------------------------------------------------------- zone drill-down
 st.divider()
@@ -174,6 +277,12 @@ if revealed:
     zfig.add_scatter(x=act.index, y=act, name="Actual (cabs needed)", line=dict(color=ACTUAL_C, width=2, dash="dot"),
                      marker=dict(size=8), mode="lines+markers")
 zfig.add_vline(x=hour, line=dict(color=MUTED, width=1, dash="dash"))
+for f in flags:  # shade event-alert hours; label them only for one zone, where they cannot pile up
+    if zone == ALL_ZONES or zone in f["zones"]:
+        label = dict(annotation_text=f"▼ {f['event_name'][:40]}", annotation_position="top left",
+                     annotation_font=dict(size=11, color=MUTED)) if zone != ALL_ZONES else {}
+        zfig.add_vrect(x0=f["start_hour"] - 0.5, x1=f["end_hour"] - 0.5, fillcolor=EVENT_C[f["direction"]],
+                       opacity=0.12, line_width=0, **label)
 zfig.update_layout(
     title=dict(text=f"Cabs needed by hour · {zone}", font=dict(size=15)), height=340, hovermode="x unified",
     margin=dict(l=10, r=10, t=50, b=10), legend=dict(orientation="h", y=1.12, x=1, xanchor="right"),
