@@ -12,7 +12,10 @@ and answers plain-English questions about the plan, and an **event scout agent**
 zones that will move demand in specific zones and hours; a labeled backtest reveals what actually happened and what
 each model's errors cost. *15.071 The AI Edge, Project 2.* Plan: [`docs/project2_plan.pdf`](docs/project2_plan.pdf).
 
-![Demo: the storm night of 25 Jan 2026, from map and AI briefing to ask-the-map and the reveal](docs/demo.gif)
+![Demo: St Patrick's Day 2026, from the map and the event scout's parade alert to the zone plan, the reveal, the AI briefing and ask-the-map](docs/demo.gif)
+
+*A 48-second guided tour of St Patrick's Day 2026 (Tue 17 Mar), seen at 6 pm the night before. Smoother full-size
+video: [`docs/demo.mp4`](docs/demo.mp4).*
 
 ## Architecture
 
@@ -121,7 +124,7 @@ usual rule last time) was chosen on the first E4 run; picked on Sep–Feb alone,
 | `data/p1/` | P1 exports: test-year forecasts and actuals, hourly history, ride values, zone shapes, weather forecasts, NWS alerts; `manifest.json` records the P1 commit and validation checks |
 | `scripts/` | Rebuild `data/p1/` from a P1 checkout (run in the P1 environment): `export_from_p1.py` (stops unless it reproduces P1's published figures), `export_p1_raw.py`; `export_events.py` rebuilds `data/events/` from NYC Open Data (needs `shapely`) |
 | `eval/` | E1, E2, E4 scripts, results, E3 gallery |
-| `docs/` | 2-page plan (`build_plan.py` builds it), `demo.gif`, and the Playwright scripts that capture both from the running app |
+| `docs/` | 2-page plan (`build_plan.py` builds it), `demo.gif` / `demo.mp4` (`record_demo.py`: a guided tour recorded from the running app with Playwright and ffmpeg), and `capture_plan_shots.py` |
 
 ## Limitations
 
