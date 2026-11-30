@@ -1,0 +1,49 @@
+{
+  "exported": "2026-11-30",
+  "sources": {
+    "events": "https://data.cityofnewyork.us/resource/bkfu-528j.json",
+    "precincts": "https://data.cityofnewyork.us/resource/y76i-bdw7.geojson"
+  },
+  "window": [
+    "2024-06-01T00:00:00",
+    "2026-09-01T00:00:00"
+  ],
+  "borough": "Manhattan",
+  "rows": {
+    "permit_rows_fetched": 48393,
+    "events_kept": 10983,
+    "events_kept_test_year": 4283,
+    "zone_precinct_pairs": 70
+  },
+  "test_year_events_per_day": {
+    "median": 10.0,
+    "max": 50
+  },
+  "filters": {
+    "dropped_types": [
+      "Sport - Youth",
+      "Sport - Adult",
+      "Production Event",
+      "Theater Load in and Load Outs",
+      "Farmers Market",
+      "Sidewalk Sale",
+      "Shooting Permit",
+      "Stickball",
+      "Clean-Up",
+      "Health Fair"
+    ],
+    "always_keep_types": [
+      "Athletic Race / Tour",
+      "Parade",
+      "Plaza Event",
+      "Single Block Festival",
+      "Street Festival"
+    ],
+    "closures_kept": [
+      "Full Street Closure",
+      "Sidewalk and Street Closure"
+    ],
+    "recurring_name_days": 30,
+    "special_event_noise_regex": "lawn|closure|close |picnic|barbecue|bbq|party|celebration|miscellaneous|maintenance|construct|market|soccer|camp|training|practice|wedding|rowing|open run|sports|program|hold\\b|class|tour\\b|clean|fitness|yoga|walk$|birthday|baby shower|reunion|memorial service|film|photo|drill|meeting|rehearsal|install|load|seasonal|amplified sound|playground|gathering"
+  }
+}

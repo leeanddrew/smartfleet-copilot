@@ -1,0 +1,31 @@
+ran 365 days
+
+== claude-haiku-5-5: 111 flags on 88/365 days; 4 rejected by the validator; run status {'ok': 338, 'no events tied to the 49 zones': 27}
+   rejected: {'event_id is not a candidate for this day': 2, 'no zones': 1, 'more than 10 zones': 1}
+
+   alert: 44 flags on 36 days, 886 zone-hours
+     direction right on 67% of zone-hours; actual / GBM = 0.84
+     GBM error (|actual - GBM| / GBM) 24% vs 13% on the same zone-hours the four previous weeks
+     by model confidence: {'high': '71% of 589', 'low': '50% of 14', 'medium': '59% of 283'}
+
+   watch: 67 flags on 57 days, 1,300 zone-hours
+     direction right on 57% of zone-hours; actual / GBM = 0.97
+     GBM error (|actual - GBM| / GBM) 14% vs 13% on the same zone-hours the four previous weeks
+     by model confidence: {'high': '59% of 157', 'low': '46% of 235', 'medium': '60% of 908'}
+
+   what-if diagnostic on 1,978 zone-hours with a past edition: GBM error cost $535,279 vs 'usual rule x last time's share' $1,245,782 (+133%)
+
+   known big events (best level flagged):
+     2025-09-23 UN General Assembly          watch
+     2025-10-13 Columbus Day Parade          watch
+     2025-10-31 Village Halloween Parade     alert
+     2025-11-02 NYC Marathon                 alert
+     2025-11-11 Veterans Day Parade          alert
+     2025-11-27 Macy's Thanksgiving Parade   alert
+     2025-12-03 Rockefeller tree lighting    watch
+     2025-12-31 New Year's Eve               alert
+     2026-03-17 St Patrick's Day Parade      alert
+     2026-06-14 Puerto Rican Day Parade      alert
+     2026-06-28 Pride March                  alert
+
+   other days: 28 with an alert, 77 with any flag

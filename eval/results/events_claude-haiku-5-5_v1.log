@@ -1,0 +1,27 @@
+ran 365 days
+
+== claude-haiku-5-5: 202 flags on 123/365 days; 8 rejected by the validator; run status {'ok': 338, 'no events tied to the 49 zones': 27}
+   rejected: {'no zones': 3, 'more than 10 zones': 2, 'event_id is not a candidate for this day': 2, 'zones not at or next to the event': 1}
+   flags by confidence: {'medium': 113, 'high': 45, 'low': 44}
+   direction right on 56% of 5,104 flagged zone-hours (all)
+   direction right on 56% of 1,618 flagged zone-hours (high)
+   direction right on 52% of 559 flagged zone-hours (low)
+   direction right on 57% of 2,927 flagged zone-hours (medium)
+   GBM error (|actual - GBM| / GBM) on flagged zone-hours 16% vs 13% on the same zone-hours the four previous weeks
+   what-if on 4,977 zone-hours with a past edition: GBM error cost $1,417,880 vs 'if like last time' $1,975,835 (+39%)
+      high-confidence only (1,618 zone-hours): $481,297 vs $831,267 (+73%)
+
+   known big events:
+     2025-09-23 UN General Assembly          FLAGGED low
+     2025-10-13 Columbus Day Parade          FLAGGED high
+     2025-10-31 Village Halloween Parade     FLAGGED medium
+     2025-11-02 NYC Marathon                 missed
+     2025-11-11 Veterans Day Parade          FLAGGED high, medium
+     2025-11-27 Macy's Thanksgiving Parade   FLAGGED high, medium
+     2025-12-03 Rockefeller tree lighting    FLAGGED high, low
+     2025-12-31 New Year's Eve               FLAGGED high
+     2026-03-17 St Patrick's Day Parade      FLAGGED high, medium
+     2026-06-14 Puerto Rican Day Parade      FLAGGED high
+     2026-06-28 Pride March                  FLAGGED high, low
+
+   other days with a flag: 113 (31 with a high-confidence flag)
