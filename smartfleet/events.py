@@ -84,7 +84,8 @@ def _row(r, day: date, long: bool = False) -> dict:
            "hours_on_day": f"{_hm(a)} to {_hm(b)}", "start_hour": a, "end_hour": b,
            "candidate_zones": list(r.zones), "location": (r.location or "")[: 600 if long else 160]}
     if long:
-        out |= {"source": r.source, "starts": f"{r.start:%a %-d %b %Y %H:%M}", "ends": f"{r.end:%a %-d %b %Y %H:%M}"}
+        out |= {"source": r.source, "starts": f"{r.start:%a} {r.start.day} {r.start:%b %Y %H:%M}",
+                "ends": f"{r.end:%a} {r.end.day} {r.end:%b %Y %H:%M}"}
         if isinstance(getattr(r, "note", None), str):
             out["note"] = r.note
     return out
@@ -105,7 +106,7 @@ def event_details(day: date, event_id: str) -> dict:
     out = _row(r, day, long=True)
     near = ev[(ev.name.str.lower() == r.name.lower()) & (ev.start.dt.date - r.start.date()).abs().le(timedelta(3))]
     if len(near) > 1:
-        out["same_event_other_days"] = [f"{x.start:%a %-d %b %H:%M}-{x.end:%H:%M}" for x in near.itertuples()
+        out["same_event_other_days"] = [f"{x.start:%a} {x.start.day} {x.start:%b %H:%M}-{x.end:%H:%M}" for x in near.itertuples()
                                         if x.id != r.id]
     out["neighbors_of_candidate_zones"] = sorted({n for z in r.zones for n in neighbors().get(z, [])} - set(r.zones))
     return out
@@ -125,7 +126,7 @@ def find_past_events(day: date, query: str, limit: int = 10) -> dict:
     hit = hit.assign(last_year=(hit.start - year_ago).abs() <= pd.Timedelta(days=21))
     hit = (hit.sort_values("start", ascending=False).drop_duplicates(subset=["name"], keep="first")
            .sort_values(["last_year", "start"], ascending=False).head(limit))
-    return {"searched": f"events from {HISTORY_START:%-d %b %Y} to {last:%-d %b %Y} with names containing {words}",
+    return {"searched": f"events from {HISTORY_START.day} {HISTORY_START:%b %Y} to {last.day} {last:%b %Y} with names containing {words}",
             "matches": [{"event_id": r.id, "name": r.name, "date": f"{r.start:%Y-%m-%d}", "weekday": f"{r.start:%A}",
                          "about_a_year_earlier": bool(r.last_year),
                          "hours": f"{_hm(_hours(r, r.start.date())[0])} to {_hm(_hours(r, r.start.date())[1])}",
@@ -170,7 +171,7 @@ def past_effect(day: date, past_date: str, zones: list[str], start_hour: int, en
     ref_days = [pd_ - timedelta(weeks=k) for k in range(1, NORMAL_WEEKS + 1)]
     ref = w[w.day.isin(ref_days)].groupby("day").apply(share, include_groups=False)
     return {
-        "past_date": f"{pd_:%A %-d %B %Y}", "hours": f"{_hm(start_hour)} to {_hm(end_hour)}",
+        "past_date": f"{pd_:%A} {pd_.day} {pd_:%B %Y}", "hours": f"{_hm(start_hour)} to {_hm(end_hour)}",
         "combined": {"actual_pickups": int(on.pickups.sum()), "usual_rule_pickups": int(round(on.same_hour_4wk.sum())),
                      "share_of_usual": share(on),
                      "normal_range_share": [round(float(ref.quantile(0.1)), 2), round(float(ref.quantile(0.9)), 2)]},

@@ -33,7 +33,7 @@ def fmt_hour(h: int) -> str:
 
 
 def fmt_when(ts: pd.Timestamp) -> str:
-    return f"{ts:%a %-d %b}, {fmt_hour(ts.hour)}"
+    return f"{ts:%a} {ts.day} {ts:%b}, {fmt_hour(ts.hour)}"
 
 
 def fmt_span(a: int, b: int) -> str:
@@ -72,7 +72,7 @@ st.session_state.setdefault("hour", 18)
 hour = c3.slider("Hour", 0, 23, format="%d:00", key="hour")
 
 cut = D.cutoff(day)
-st.markdown(f"## Tomorrow's dispatch: {day:%A %-d %B %Y}")
+st.markdown(f"## Tomorrow's dispatch: {day:%A} {day.day} {day:%B %Y}")
 st.caption(f"As of {fmt_when(pd.Timestamp(cut))} the night before · 49 zones (47 Manhattan + JFK + LaGuardia) · "
            f"cabs = forecast rides ÷ {D.RIDES_PER_CAB_HOUR:g} rides per cab-hour")
 
@@ -310,7 +310,7 @@ else:
     if cols[3].button("Clear chat", icon=":material/delete:", width="stretch"):
         st.session_state.chats.pop(str(day), None)
         st.rerun()
-    question = st.chat_input(f"Ask about {day:%a %-d %b}, e.g. how many cabs at Penn Station at 6 pm?") or clicked
+    question = st.chat_input(f"Ask about {day:%a} {day.day} {day:%b}, e.g. how many cabs at Penn Station at 6 pm?") or clicked
     if question:
         try:
             with st.spinner("Looking it up..."):

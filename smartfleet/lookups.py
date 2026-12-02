@@ -24,7 +24,7 @@ def _span(start: int, end: int) -> str:
 
 
 def _ts(ts: pd.Timestamp) -> str:
-    return f"{ts:%a %-d %b} {hour_label(ts.hour)}"
+    return f"{ts:%a} {ts.day} {ts:%b} {hour_label(ts.hour)}"
 
 
 def resolve_zones(query: str) -> tuple[list[str], str | None]:
@@ -86,7 +86,7 @@ def day_facts(day: date) -> dict:
 
     order = z.diff_cabs.sort_values()
     return {
-        "date": f"{day:%A %-d %B %Y}",
+        "date": f"{day:%A} {day.day} {day:%B %Y}",
         "as_of": f"{_ts(pd.Timestamp(D.cutoff(day)))} (the night before)",
         "holiday": "public holiday" if cal["is_holiday"] else "minor holiday" if cal["is_minor_holiday"] else "none",
         "units": "cabs = forecast rides / 2.5 rides per cab-hour; cab-hours = cabs summed over the day's hours",

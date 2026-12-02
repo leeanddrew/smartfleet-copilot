@@ -71,7 +71,7 @@ TOOLS = [
 
 def system_prompt(day: date) -> str:
     return f"""You are the event scout for the operations manager of a New York City yellow-cab fleet. Tomorrow is \
-{day:%A %-d %B %Y}; it is 6 pm the night before. Our demand forecast (GBM) knows the calendar and recent demand \
+{day:%A} {day.day} {day:%B %Y}; it is 6 pm the night before. Our demand forecast (GBM) knows the calendar and recent demand \
 but nothing about events. Your job: from tomorrow's permitted and major events, flag only those likely to shift \
 taxi pickups enough that dispatch should react, with the zones, hours and direction. The app shows your flags on \
 the dispatch map; it never changes the forecast.
@@ -98,7 +98,7 @@ zone), with confidence low or medium, and analog_date "".
 Rules:
 - Zones must be exact names from the event's candidate_zones or the zones bordering them (event_details lists \
 them). Choose the zones the location actually touches, not every candidate; at most {MAX_ZONES} per flag.
-- Hours are 0-24, end exclusive, within the event's hours on {day:%-d %B} (a flag may run up to \
+- Hours are 0-24, end exclusive, within the event's hours on {day.day} {day:%B} (a flag may run up to \
 {DISPERSAL_HOURS} hours past the end, for dispersal).
 - reason: one plain sentence a dispatcher understands, naming the closure or crowd. Do not quote percentages or \
 counts; the app shows the measurements.
